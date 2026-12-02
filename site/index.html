@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bikers Zone — Riding Gear & Bike Accessories</title>
+  <meta name="description" content="Helmets, jackets, gloves, boots, riding pants and bike accessories. Browse and order on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top">BIKERS<span>ZONE</span></a>
+    <nav>
+      <a href="#categories">Categories</a>
+      <a href="#brands">Brands</a>
+      <a href="#shop">Shop</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <button class="basket-btn" id="openBasket" aria-label="Open enquiry list">
+      Enquiry (<span id="basketCount">0</span>)
+    </button>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">Premium Riding Gear &amp; Accessories</p>
+      <h1>Ride with<br><em>distinction.</em></h1>
+      <p class="sub">Helmets, jackets, gloves, boots, pants &amp; accessories — all in stock at our store. Pick your gear and order in one tap on WhatsApp.</p>
+      <div class="cta">
+        <a href="#shop" class="btn primary">Browse Gear</a>
+        <a id="heroWa" class="btn ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <ul class="perks">
+        <li>Genuine brands</li><li>Try in store</li><li>Order on WhatsApp</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <h2>The Collections</h2>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <section class="section brands" id="brands">
+    <h2>Brands We Carry</h2>
+    <div class="brand-grid" id="brandGrid"></div>
+  </section>
+
+  <section class="section" id="shop">
+    <h2>The Gear</h2>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search helmets, gloves, brands…">
+      <select id="brandSel"></select>
+      <select id="sort">
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No items found. <a id="askWa" target="_blank" rel="noopener">Ask us on WhatsApp</a> — we may have it in store!</p>
+  </section>
+
+  <section class="how">
+    <h2>How to Order</h2>
+    <div class="steps">
+      <div><b>I</b><p>Pick your gear &amp; size</p></div>
+      <div><b>II</b><p>Tap “Order on WhatsApp”</p></div>
+      <div><b>III</b><p>We confirm price &amp; availability</p></div>
+      <div><b>IV</b><p>Pick up in store or get it delivered</p></div>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit">
+    <h2>Visit the Store</h2>
+    <div class="visit-card">
+      <p><span id="addr"></span></p>
+      <p><span id="hours"></span></p>
+      <p><a id="phone"></a></p>
+      <a id="map" class="btn ghost" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Bikers Zone. Hero photo via Unsplash. Availability on request — confirm on WhatsApp.</footer>
+
+  <a id="floatWa" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+  <!-- Enquiry drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head"><h3>Your Enquiry</h3><button id="closeBasket" aria-label="Close">✕</button></div>
+    <div class="drawer-body" id="basketItems"></div>
+    <div class="drawer-foot">
+      <div class="total"><span>Approx. total</span><b id="basketTotal">₹0</b></div>
+      <a id="orderBtn" class="btn wa" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <button id="clearBasket" class="link">Clear list</button>
+    </div>
+  </aside>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
