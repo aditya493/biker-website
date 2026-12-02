@@ -173,3 +173,9 @@ $("#openBasket").onclick = () => toggle(true);
 $("#closeBasket").onclick = $("#overlay").onclick = () => toggle(false);
 
 render(); renderBasket();
+
+// header appears only after scrolling past the top
+const nav = document.querySelector(".nav");
+const onScroll = () => nav.classList.toggle("show", window.scrollY > 80);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
