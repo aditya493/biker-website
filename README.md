@@ -1,28 +1,31 @@
 # Bikers Zone
 
-- `site/` — static catalogue website (no build step). Order buttons open WhatsApp with a pre-filled message.
-- `bot/` — WhatsApp chatbot (browse → pick size → confirm; owner gets the order). Uses the same `site/products.js`.
+Catalogue website for Bikers Zone, Kalaburagi. Customers browse gear and order on WhatsApp.
 
-## 1. Website
-Edit **`site/products.js`**: set your WhatsApp number (`STORE.whatsapp`, e.g. `919876543210`), address, hours, and products.
-Add photos to `site/images/` and set `image: "images/xyz.jpg"`.
+## Structure
+```
+index.html, styles.css, app.js   the website (static, no build step)
+products.js                      store details, brands and products — edit this
+images/                          hero.jpg + product photos (H001.jpg, J001.jpg ...)
+tools/                           make-whatsapp-kit.js -> whatsapp-kit.md (WhatsApp Business setup text)
+bot/                             optional WhatsApp Cloud API bot (not used by the website)
+.nojekyll                        tells GitHub Pages to serve files as-is
+```
 
-Preview: open `site/index.html`, or `npx serve site`.
+## Deploy on GitHub Pages
+1. Push to GitHub (`main` branch).
+2. Repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)` → Save.
+3. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
 
-Deploy free: drag the `site/` folder to Netlify Drop, or use Cloudflare Pages / GitHub Pages.
+All paths are relative, so it works under the `/<repo-name>/` sub-path. For a custom domain add it under Settings → Pages.
 
-## 2. WhatsApp bot
-Test locally in dry-run mode (prints messages instead of sending): `node bot/server.js`
+## Updating the site
+- **Store details / brands / products:** edit `products.js`. `showPrices: false` hides prices; set `true` to show them.
+- **Product photos:** add `images/<product id>.jpg` (e.g. `H001.jpg`). No code change needed; missing photos show a line-art placeholder.
+- Commit and push — Pages redeploys automatically.
+- After changing `products.js`, optionally regenerate the WhatsApp text: `node tools/make-whatsapp-kit.js`.
 
-Go live:
-1. https://developers.facebook.com → create app → add **WhatsApp** product (Business type). You get a test number, a `PHONE_NUMBER_ID` and a token.
-2. Create a permanent token (System User) → `WA_TOKEN`.
-3. Host `bot/server.js` somewhere with HTTPS (Render, Railway, Fly.io; for local testing `npx ngrok http 3000`).
-4. In Meta dashboard → WhatsApp → Configuration: Callback URL `https://YOUR-HOST/webhook`, Verify token = your `VERIFY_TOKEN`, subscribe to **messages**.
-5. Env vars: `VERIFY_TOKEN`, `WA_TOKEN`, `PHONE_NUMBER_ID`, `OWNER_NUMBER` (your personal number, gets order alerts).
-6. To use your real shop number, register it in WhatsApp Business Platform (it can't be in the regular WhatsApp app at the same time).
+## WhatsApp
+The site uses `wa.me` links to the number in `products.js` (`STORE.whatsapp`). The simplest "bot" is the free WhatsApp Business app — see `tools/whatsapp-kit.md` for ready-to-paste greeting, away message and quick replies.
 
-Notes: replies within 24h of a customer message are free-form; sessions are in-memory (reset on restart).
-
-## Website ↔ bot
-Website buttons use `wa.me` links: they work with the bot number or your normal WhatsApp. Set `STORE.whatsapp` to the bot's number so website orders land in the bot; the message text ("I want to order …") falls through to the bot's keyword search/menu.
+The `bot/` folder is an optional Cloud API chatbot (needs hosting + Meta setup); run `node bot/server.js` for a dry-run test.

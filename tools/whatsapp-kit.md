@@ -1,5 +1,5 @@
 # WhatsApp Business setup kit for Bikers Zone
-(Generated from site/products.js — re-run `node tools/make-whatsapp-kit.js` after changing products.)
+(Generated from products.js — re-run `node tools/make-whatsapp-kit.js` after changing products.)
 
 ## Step 1 — Install "WhatsApp Business" (free) and use your shop number
 Settings → Business tools
@@ -91,4 +91,4 @@ Customers can browse it from your profile and add items to a cart that arrives a
 Create labels: New order · Awaiting payment · Paid · Delivered, to track orders by hand.
 
 ## Step 7 — Link website to it
-In site/products.js set `whatsapp` to this shop number. Website "Order" buttons then land in this chat.
+In products.js set `whatsapp` to this shop number. Website "Order" buttons then land in this chat.

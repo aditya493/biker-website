@@ -1,6 +1,6 @@
-// Run: node tools/make-whatsapp-kit.js  -> writes whatsapp-kit.md (paste into WhatsApp Business app)
+// Run: node tools/make-whatsapp-kit.js  -> writes tools/whatsapp-kit.md (paste into WhatsApp Business app)
 const fs = require("fs");
-const { STORE, CATEGORIES, PRODUCTS } = require("../site/products.js");
+const { STORE, CATEGORIES, PRODUCTS } = require("../products.js");
 const money = (n) => STORE.currency + n.toLocaleString("en-IN");
 
 const priceList = (cat) => {
@@ -12,7 +12,7 @@ const priceList = (cat) => {
 const menu = CATEGORIES.map((c, i) => `${i + 1}️⃣ ${c.name}`).join("\n");
 
 const out = `# WhatsApp Business setup kit for ${STORE.name}
-(Generated from site/products.js — re-run \`node tools/make-whatsapp-kit.js\` after changing products.)
+(Generated from products.js — re-run \`node tools/make-whatsapp-kit.js\` after changing products.)
 
 ## Step 1 — Install "WhatsApp Business" (free) and use your shop number
 Settings → Business tools
@@ -56,7 +56,7 @@ Customers can browse it from your profile and add items to a cart that arrives a
 Create labels: New order · Awaiting payment · Paid · Delivered, to track orders by hand.
 
 ## Step 7 — Link website to it
-In site/products.js set \`whatsapp\` to this shop number. Website "Order" buttons then land in this chat.
+In products.js set \`whatsapp\` to this shop number. Website "Order" buttons then land in this chat.
 `;
-fs.writeFileSync(__dirname + "/../whatsapp-kit.md", out);
+fs.writeFileSync(__dirname + "/whatsapp-kit.md", out);
 console.log("Wrote whatsapp-kit.md");

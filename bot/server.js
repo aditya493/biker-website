@@ -1,7 +1,7 @@
 // Bikers Zone WhatsApp bot — WhatsApp Cloud API webhook (Node 18+, zero dependencies)
 // Flow: hi -> menu -> category -> product -> size -> added to order -> confirm -> owner notified
 const http = require("http");
-const { STORE, CATEGORIES, PRODUCTS } = require("../site/products.js");
+const { STORE, CATEGORIES, PRODUCTS } = require("../products.js");
 
 const {
   PORT = 3000,
