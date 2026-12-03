@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bikers Zone — Riding Gear & Bike Accessories</title>
   <meta name="description" content="Helmets, jackets, gloves, boots, riding pants and bike accessories. Browse and order on WhatsApp.">
+  <meta name="theme-color" content="#1a1a1a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,31 +28,36 @@
   <section class="hero" id="top">
     <div class="hero-inner">
       <p class="shop-name">Bikers <span>Zone</span></p>
-      <p class="eyebrow">Premium Riding Gear &amp; Accessories</p>
-      <h1>Ride with<br><em>distinction.</em></h1>
+      <p class="kicker left">Premium riding gear &amp; accessories</p>
+      <h1>Ride with<br>distinction.</h1>
       <p class="sub">Helmets, jackets, gloves, boots, pants &amp; accessories — all in stock at our store. Pick your gear and order in one tap on WhatsApp.</p>
       <div class="cta">
         <a href="#shop" class="btn primary">Browse Gear</a>
         <a id="heroWa" class="btn ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
-      <ul class="perks">
-        <li>Genuine brands</li><li>Try in store</li><li>Order on WhatsApp</li>
-      </ul>
     </div>
   </section>
 
+  <section class="section intro">
+    <h2>Premium riding gear <span class="r">in Kalaburagi</span></h2>
+    <p class="lead">Genuine brands. Try everything in store. Order in one tap on WhatsApp.</p>
+  </section>
+
   <section class="section" id="categories">
-    <h2>The Collections</h2>
+    <p class="kicker">Shop by type</p>
+    <h2>The <span class="r">collections</span></h2>
     <div class="cat-grid" id="catGrid"></div>
   </section>
 
   <section class="section brands" id="brands">
-    <h2>Brands We Carry</h2>
+    <p class="kicker">Our partners</p>
+    <h2>Brands we <span class="r">carry</span></h2>
     <div class="brand-grid" id="brandGrid"></div>
   </section>
 
   <section class="section" id="shop">
-    <h2>The Gear</h2>
+    <p class="kicker">Our gear</p>
+    <h2>Find your <span class="r">gear</span></h2>
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search helmets, gloves, brands…">
       <select id="brandSel"></select>
@@ -65,23 +72,43 @@
     <p class="empty" id="empty" hidden>No items found. <a id="askWa" target="_blank" rel="noopener">Ask us on WhatsApp</a> — we may have it in store!</p>
   </section>
 
-  <section class="how">
-    <h2>How to Order</h2>
-    <div class="steps">
-      <div><b>I</b><p>Pick your gear &amp; size</p></div>
-      <div><b>II</b><p>Tap “Order on WhatsApp”</p></div>
-      <div><b>III</b><p>We confirm price &amp; availability</p></div>
-      <div><b>IV</b><p>Pick up in store or get it delivered</p></div>
+  <section class="banner">
+    <div class="banner-inner">
+      <h2>Not sure what you need?<br><span class="r">Chat with our team</span></h2>
+      <p>Tell us your bike and how you ride — we'll suggest the right gear.</p>
+      <a id="bannerWa" class="btn primary" target="_blank" rel="noopener">Chat on WhatsApp</a>
     </div>
   </section>
 
-  <section class="section visit" id="visit">
-    <h2>Visit the Store</h2>
-    <div class="visit-card">
-      <p><span id="addr"></span></p>
-      <p><span id="hours"></span></p>
-      <p><a id="phone"></a></p>
-      <a id="map" class="btn ghost" target="_blank" rel="noopener">Get Directions</a>
+  <section class="section how">
+    <p class="kicker">Simple process</p>
+    <h2>How to <span class="r">order</span></h2>
+    <div class="steps">
+      <div><b>01</b><p>Pick your gear &amp; size</p></div>
+      <div><b>02</b><p>Tap “Order on WhatsApp”</p></div>
+      <div><b>03</b><p>We confirm price &amp; availability</p></div>
+      <div><b>04</b><p>Pick up in store or get it delivered</p></div>
+    </div>
+    <div class="stats">
+      <div><b id="statBrands">0</b><span>Brands</span></div>
+      <div><b id="statCats">0</b><span>Categories</span></div>
+      <div><b id="statItems">0</b><span>Pieces in store</span></div>
+    </div>
+  </section>
+
+  <section class="contact" id="visit">
+    <div class="contact-grid">
+      <div>
+        <h2>Do you have questions?<br>Do not wait, <span class="r">let's talk</span></h2>
+        <p class="phone-line"><span>Call us</span><a id="phone"></a></p>
+        <a id="contactWa" class="btn primary" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+      <div class="contact-info">
+        <h4>Visit the store</h4>
+        <p id="addr"></p>
+        <p id="hours"></p>
+        <a id="map" class="btn ghost" target="_blank" rel="noopener">Get Directions</a>
+      </div>
     </div>
   </section>
 

@@ -16,6 +16,9 @@ const art = (cat) => `<svg class="art" viewBox="0 0 100 100" fill="none" stroke=
 let state = { cat: "all", brand: "all", q: "", sort: "default", sel: {} };
 const ALL_BRANDS = [...new Set([...BRANDS, ...PRODUCTS.map((p) => p.brand)])].sort((a, b) => a.localeCompare(b));
 const SP = STORE.showPrices;
+$("#statBrands").textContent = ALL_BRANDS.length;
+$("#statCats").textContent = CATEGORIES.length;
+$("#statItems").textContent = PRODUCTS.length;
 const pr = (n) => (SP ? " — " + money(n) : "");
 if (!SP) { $("#sort").hidden = true; document.querySelector(".total").hidden = true; }
 let basket = [];
@@ -25,6 +28,7 @@ const save = () => { try { localStorage.setItem("bz_basket", JSON.stringify(bask
 // ---------- static bits ----------
 $("#heroWa").href = $("#floatWa").href = waLink("Hi Bikers Zone! I'd like to know more about your gear.");
 $("#askWa").href = waLink("Hi Bikers Zone! Do you have this item in store?");
+$("#bannerWa").href = $("#contactWa").href = waLink("Hi Bikers Zone! I need help choosing riding gear.");
 $("#addr").textContent = STORE.address;
 $("#hours").textContent = STORE.hours;
 $("#phone").textContent = STORE.phone;
