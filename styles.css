@@ -128,7 +128,7 @@ h1,h2{font-weight:300;line-height:.98;letter-spacing:-.01em}
 .price{font-weight:700;margin-top:4px}
 .enq{align-self:flex-start;margin-top:12px;font-size:19px;letter-spacing:.07em;text-transform:uppercase;border-bottom:2px solid var(--red);padding:6px 0 2px;min-height:44px;display:inline-flex;align-items:flex-end;transition:color .2s}
 .enq:hover{color:var(--red)}
-.card.oos .thumb img.ph{opacity:.55}
+.card.oos .thumb img.ph{filter:grayscale(1) brightness(.55)}
 .empty{color:var(--muted);margin-top:24px}.empty a{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
 
 /* ---------- about ---------- */
