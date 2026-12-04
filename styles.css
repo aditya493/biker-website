@@ -134,8 +134,8 @@ h1,h2{font-weight:300;line-height:.98;letter-spacing:-.01em}
 /* ---------- about ---------- */
 .about-top{display:grid;grid-template-columns:1.4fr .8fr;gap:clamp(24px,6vw,110px);align-items:end}
 .about-copy p{color:#c4c4c4;margin-bottom:16px;max-width:46ch}
-.about-photo{margin-top:clamp(40px,6vw,96px);aspect-ratio:21/8;overflow:hidden}
-.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) contrast(1.08) brightness(.8)}
+.about-photo{margin:clamp(40px,6vw,96px) 0 0 auto;width:min(100%,1000px);aspect-ratio:2600/1596;overflow:hidden}
+.about-photo img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.08) brightness(.8)}
 
 /* ---------- visit ---------- */
 .visit{background:var(--bg2)}
@@ -243,7 +243,6 @@ body.locked{overflow:hidden}
   .grid .card:nth-child(even){margin-top:36px}
   .info h3{font-size:22px}
   .desc{font-size:13px}
-  .about-photo{aspect-ratio:4/3}
   .visit-grid{gap:34px}
   footer{padding-bottom:96px}
   .float-wa{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:center}
