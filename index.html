@@ -1,130 +1,148 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="block">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bikers Zone — Riding Gear & Bike Accessories</title>
-  <meta name="description" content="Helmets, jackets, gloves, boots, riding pants and bike accessories. Browse and order on WhatsApp.">
-  <meta name="theme-color" content="#1a1a1a">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <title>Bikers Zone — Riding Gear & Bike Accessories in Kalaburagi</title>
+  <meta name="description" content="Helmets, riding jackets, gloves, boots, riding pants and bike accessories at Bikers Zone, Kalaburagi. Browse the range and enquire on WhatsApp.">
+  <meta property="og:title" content="Bikers Zone — Riding Gear & Bike Accessories">
+  <meta property="og:description" content="Helmets, jackets, gloves, boots and accessories. Browse the range and enquire on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Cpath d='M7 8h12a5 5 0 0 1 2 9.5A5 5 0 0 1 19 24H7z' fill='%23E31B23'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="nav">
-    <a class="logo" href="#top">BIKERS<span>ZONE</span></a>
-    <nav>
+  <a class="skip" href="#shop">Skip to the shop</a>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="Bikers Zone, back to top">BIKERS<span>ZONE</span></a>
+    <nav aria-label="Main">
       <a href="#categories">Categories</a>
       <a href="#brands">Brands</a>
       <a href="#shop">Shop</a>
-      <a href="#visit">Visit Us</a>
+      <a href="#about">About</a>
+      <a href="#visit">Contact</a>
     </nav>
-    <button class="basket-btn" id="openBasket" aria-label="Open enquiry list">
-      Enquiry (<span id="basketCount">0</span>)
-    </button>
+    <a class="btn solid nav-cta" id="navWa" target="_blank" rel="noopener">Enquire on WhatsApp</a>
   </header>
 
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <p class="shop-name">Bikers <span>Zone</span></p>
-      <p class="kicker left">Premium riding gear &amp; accessories</p>
-      <h1>Where <span class="r">passion</span><br>meets <span class="r">profession.</span></h1>
-      <p class="sub">Helmets, jackets, gloves, boots, pants &amp; accessories — all in stock at our store. Pick your gear and order in one tap on WhatsApp.</p>
-      <div class="cta">
-        <a href="#shop" class="btn primary">Browse Gear</a>
-        <a id="heroWa" class="btn ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-inner" data-enter>
+        <p class="shop-name">Bikers <span>Zone</span></p>
+        <p class="kicker left">Riding gear &amp; bike accessories · Kalaburagi</p>
+        <h1>Where <span class="r">passion</span><br>meets <span class="r">profession.</span></h1>
+        <p class="sub">Helmets, jackets, gloves, boots, pants and accessories, all in our store. Pick what you like and enquire on WhatsApp.</p>
+        <div class="cta">
+          <a href="#shop" class="btn solid">Browse the gear</a>
+          <a id="heroWa" class="btn line" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section intro">
-    <h2>Premium riding gear <span class="r">in Kalaburagi</span></h2>
-    <p class="lead">Genuine brands. Try everything in store. Order in one tap on WhatsApp.</p>
-  </section>
+    <section class="section" id="categories">
+      <div class="head"><h2>Find your <span class="r">gear</span></h2></div>
+      <div class="cat-grid" id="catGrid"></div>
+    </section>
 
-  <section class="section" id="categories">
-    <p class="kicker">Shop by type</p>
-    <h2>The <span class="r">collections</span></h2>
-    <div class="cat-grid" id="catGrid"></div>
-  </section>
+    <section class="section alt" id="featured">
+      <div class="head"><h2>What riders <span class="r">pick first</span></h2></div>
+      <div class="grid featured-grid" id="featuredGrid"></div>
+    </section>
 
-  <section class="section brands" id="brands">
-    <p class="kicker">Our partners</p>
-    <h2>Brands we <span class="r">carry</span></h2>
-    <div class="brand-grid" id="brandGrid"></div>
-  </section>
+    <section class="section" id="brands">
+      <div class="head"><h2>Brands we <span class="r">carry</span></h2></div>
+      <div class="brand-grid" id="brandGrid"></div>
+    </section>
 
-  <section class="section" id="shop">
-    <p class="kicker">Our gear</p>
-    <h2>Find your <span class="r">gear</span></h2>
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Search helmets, gloves, brands…">
-      <select id="brandSel"></select>
-      <select id="sort">
-        <option value="default">Sort: Featured</option>
-        <option value="low">Price: Low to High</option>
-        <option value="high">Price: High to Low</option>
-      </select>
-    </div>
-    <div class="chips" id="chips"></div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No items found. <a id="askWa" target="_blank" rel="noopener">Ask us on WhatsApp</a> — we may have it in store!</p>
-  </section>
-
-  <section class="banner">
-    <div class="banner-inner">
-      <h2>Not sure what you need?<br><span class="r">Chat with our team</span></h2>
-      <p>Tell us your bike and how you ride — we'll suggest the right gear.</p>
-      <a id="bannerWa" class="btn primary" target="_blank" rel="noopener">Chat on WhatsApp</a>
-    </div>
-  </section>
-
-  <section class="section how">
-    <p class="kicker">Simple process</p>
-    <h2>How to <span class="r">order</span></h2>
-    <div class="steps">
-      <div><b>01</b><p>Pick your gear &amp; size</p></div>
-      <div><b>02</b><p>Tap “Order on WhatsApp”</p></div>
-      <div><b>03</b><p>We confirm price &amp; availability</p></div>
-      <div><b>04</b><p>Pick up in store or get it delivered</p></div>
-    </div>
-    <div class="stats">
-      <div><b id="statBrands">0</b><span>Brands</span></div>
-      <div><b id="statCats">0</b><span>Categories</span></div>
-      <div><b id="statItems">0</b><span>Pieces in store</span></div>
-    </div>
-  </section>
-
-  <section class="contact" id="visit">
-    <div class="contact-grid">
-      <div>
-        <h2>Do you have questions?<br>Do not wait, <span class="r">let's talk</span></h2>
-        <p class="phone-line"><span>Call us</span><a id="phone"></a></p>
-        <a id="contactWa" class="btn primary" target="_blank" rel="noopener">Message on WhatsApp</a>
+    <section class="section alt" id="shop">
+      <div class="head"><h2>All <span class="r">products</span></h2></div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search helmets, gloves, brands…" aria-label="Search products">
+        <select id="brandSel" aria-label="Filter by brand"></select>
+        <select id="sort" aria-label="Sort products">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
       </div>
-      <div class="contact-info">
-        <h4>Visit the store</h4>
-        <p id="addr"></p>
-        <p id="hours"></p>
-        <a id="map" class="btn ghost" target="_blank" rel="noopener">Get Directions</a>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Nothing matches yet. <a id="askWa" target="_blank" rel="noopener">Ask us on WhatsApp</a> — we may have it in store.</p>
+    </section>
+
+    <section class="section" id="about">
+      <div class="about">
+        <div>
+          <h2>Gear for people who <span class="r">ride</span></h2>
+        </div>
+        <div class="about-copy">
+          <p>Bikers Zone is a riding gear and accessories store in Kalaburagi. We stock helmets, riding jackets, gloves, boots, riding pants and the small things that make a ride better.</p>
+          <p>Come in and try the gear on. Tell us your bike and how you ride, and we will help you pick what fits and what protects.</p>
+          <ul class="points">
+            <li>Try every piece in the store</li>
+            <li>Advice on fit and protection from people who ride</li>
+            <li>Enquire any time on WhatsApp</li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>© <span id="year"></span> Bikers Zone. Hero photo via Unsplash. Availability on request — confirm on WhatsApp.</footer>
+    <section class="section alt contact" id="visit">
+      <div class="head"><h2>Visit the <span class="r">store</span></h2></div>
+      <div class="contact-grid">
+        <div class="info-card">
+          <h3>Address</h3>
+          <p id="addr"></p>
+          <a id="map" class="link-red" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="info-card">
+          <h3>Hours</h3>
+          <p id="hours"></p>
+        </div>
+        <div class="info-card">
+          <h3>Call or message</h3>
+          <p><a id="phone" class="phone"></a></p>
+          <a id="contactWa" class="btn solid" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <a id="floatWa" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+  <footer>
+    <p>© <span id="year"></span> Bikers Zone, Kalaburagi. Product availability is confirmed on WhatsApp.</p>
+    <p class="credits" id="credits"></p>
+  </footer>
 
-  <!-- Enquiry drawer -->
+  <a id="floatWa" class="float-wa" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp">Enquire on WhatsApp</a>
+
+  <!-- Product detail -->
   <div class="overlay" id="overlay"></div>
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head"><h3>Your Enquiry</h3><button id="closeBasket" aria-label="Close">✕</button></div>
-    <div class="drawer-body" id="basketItems"></div>
-    <div class="drawer-foot">
-      <div class="total"><span>Approx. total</span><b id="basketTotal">₹0</b></div>
-      <a id="orderBtn" class="btn wa" target="_blank" rel="noopener">Order on WhatsApp</a>
-      <button id="clearBasket" class="link">Clear list</button>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+    <button class="sheet-close" id="sheetClose" aria-label="Close product">✕</button>
+    <div class="sheet-grid">
+      <div class="sheet-media" id="sheetMedia"></div>
+      <div class="sheet-body">
+        <p class="brand" id="sheetBrand"></p>
+        <h2 id="sheetTitle"></h2>
+        <p class="sheet-tags" id="sheetTags"></p>
+        <p class="sheet-price" id="sheetPrice" hidden></p>
+        <p class="sheet-desc" id="sheetDesc"></p>
+        <div id="sheetSizesWrap">
+          <p class="label">Size</p>
+          <div class="sizes" id="sheetSizes"></div>
+        </div>
+        <dl class="facts" id="sheetFacts"></dl>
+        <a class="btn solid wide" id="sheetWa" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </div>
     </div>
   </aside>
 
