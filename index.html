@@ -15,55 +15,66 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Cpath d='M7 8h12a5 5 0 0 1 2 9.5A5 5 0 0 1 19 24H7z' fill='%23E31B23'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#shop">Skip to the shop</a>
 
   <header class="nav" id="nav">
-    <a class="logo" href="#top" aria-label="Bikers Zone, back to top">BIKERS<span>ZONE</span></a>
+    <a class="logo" href="#top" aria-label="Bikers Zone, back to top">Bikers<span>Zone</span></a>
     <nav aria-label="Main">
-      <a href="#categories">Categories</a>
-      <a href="#brands">Brands</a>
+      <a href="#collections">Collections</a>
+      <a href="#featured">Featured</a>
       <a href="#shop">Shop</a>
       <a href="#about">About</a>
       <a href="#visit">Contact</a>
     </nav>
-    <a class="btn solid nav-cta" id="navWa" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+    <a class="nav-cta" id="navWa" target="_blank" rel="noopener">WhatsApp us</a>
   </header>
 
   <main>
     <section class="hero" id="top">
-      <div class="hero-inner" data-enter>
-        <p class="shop-name">Bikers <span>Zone</span></p>
-        <p class="kicker left">Riding gear &amp; bike accessories · Kalaburagi</p>
-        <h1>Where <span class="r">passion</span><br>meets <span class="r">profession.</span></h1>
-        <p class="sub">Helmets, jackets, gloves, boots, pants and accessories, all in our store. Pick what you like and enquire on WhatsApp.</p>
-        <div class="cta">
-          <a href="#shop" class="btn solid">Browse the gear</a>
-          <a id="heroWa" class="btn line" target="_blank" rel="noopener">Enquire on WhatsApp</a>
-        </div>
+      <h1 data-enter>Built for the ride.<br><span class="r">Ready for anything.</span></h1>
+      <div class="hero-side" data-enter>
+        <p>From everyday commutes to unforgettable mountain roads, discover riding gear that keeps you protected and makes every ride count.</p>
+        <a id="heroWa" class="btn solid" target="_blank" rel="noopener">Enquire on WhatsApp</a>
       </div>
     </section>
 
-    <section class="section" id="categories">
-      <div class="head"><h2>Find your <span class="r">gear</span></h2></div>
-      <div class="cat-grid" id="catGrid"></div>
+    <section class="steps" id="collections" aria-label="Shop by category">
+      <a class="step s1" href="#shop" data-cat="gloves">
+        <div class="shot"><img src="assets/img/photo-f3267333-500.jpg" alt="Leather riding gloves" loading="eager" decoding="async"></div>
+        <div class="txt"><h2>Riding Gloves</h2><p>Armoured grip for city traffic and long highway days.</p></div>
+      </a>
+      <a class="step s2" href="#shop" data-cat="helmets">
+        <div class="shot"><img src="assets/img/photo-f19019577-960.jpg" alt="Full-face motorcycle helmet" loading="eager" decoding="async"></div>
+        <div class="txt"><h2>Motorcycle Helmets</h2><p>Certified protection in full-face, flip-up and dual-sport shapes.</p></div>
+      </a>
+      <a class="step s3" href="#shop" data-cat="jackets">
+        <div class="shot"><img src="assets/img/photo-f104519017-960.jpg" alt="Leather riding jacket" loading="eager" decoding="async"></div>
+        <div class="txt"><h2>Riding Jackets</h2><p>Leather, textile and waterproof layers with proper armour.</p></div>
+      </a>
+      <a class="step s4" href="#shop" data-cat="shoes">
+        <div class="shot"><img src="assets/img/photo-f22494375-960.jpg" alt="Riding boots" loading="eager" decoding="async"></div>
+        <div class="txt"><h2>Riding Boots &amp; Protection</h2><p>Ankle support and grip for every bike and every road, with riding pants to match.</p></div>
+      </a>
     </section>
 
-    <section class="section alt" id="featured">
-      <div class="head"><h2>What riders <span class="r">pick first</span></h2></div>
-      <div class="grid featured-grid" id="featuredGrid"></div>
+    <section class="section featured" id="featured">
+      <div class="head"><h2>Featured <span class="r">riding gear</span></h2></div>
+      <div class="feat-row" id="featuredGrid"></div>
     </section>
 
-    <section class="section" id="brands">
-      <div class="head"><h2>Brands we <span class="r">carry</span></h2></div>
-      <div class="brand-grid" id="brandGrid"></div>
+    <section class="section index" id="explore">
+      <div class="head"><h2>Explore <span class="r">collections</span></h2></div>
+      <ol class="index-list" id="catGrid"></ol>
+      <p class="brand-line-label">Brands in store</p>
+      <div class="brand-line" id="brandGrid"></div>
     </section>
 
-    <section class="section alt" id="shop">
-      <div class="head"><h2>All <span class="r">products</span></h2></div>
+    <section class="section" id="shop">
+      <div class="head"><h2>Popular <span class="r">products</span></h2></div>
       <div class="toolbar">
         <input id="search" type="search" placeholder="Search helmets, gloves, brands…" aria-label="Search products">
         <select id="brandSel" aria-label="Filter by brand"></select>
@@ -79,38 +90,29 @@
       <p class="empty" id="empty" hidden>Nothing matches yet. <a id="askWa" target="_blank" rel="noopener">Ask us on WhatsApp</a> — we may have it in store.</p>
     </section>
 
-    <section class="section" id="about">
-      <div class="about">
-        <div>
-          <h2>Gear for people who <span class="r">ride</span></h2>
-        </div>
+    <section class="section about" id="about">
+      <div class="about-top">
+        <h2>Where <span class="r">passion</span> meets <span class="r">profession.</span></h2>
         <div class="about-copy">
           <p>Bikers Zone is a riding gear and accessories store in Kalaburagi. We stock helmets, riding jackets, gloves, boots, riding pants and the small things that make a ride better.</p>
           <p>Come in and try the gear on. Tell us your bike and how you ride, and we will help you pick what fits and what protects.</p>
-          <ul class="points">
-            <li>Try every piece in the store</li>
-            <li>Advice on fit and protection from people who ride</li>
-            <li>Enquire any time on WhatsApp</li>
-          </ul>
         </div>
       </div>
+      <div class="about-photo"><img src="images/hero.jpg" alt="A rider on a motorcycle on a forest road" loading="lazy" decoding="async"></div>
     </section>
 
-    <section class="section alt contact" id="visit">
+    <section class="section visit" id="visit">
       <div class="head"><h2>Visit the <span class="r">store</span></h2></div>
-      <div class="contact-grid">
-        <div class="info-card">
+      <div class="visit-grid">
+        <a id="phone" class="phone"></a>
+        <div class="visit-col">
           <h3>Address</h3>
           <p id="addr"></p>
           <a id="map" class="link-red" target="_blank" rel="noopener">Get directions</a>
         </div>
-        <div class="info-card">
+        <div class="visit-col">
           <h3>Hours</h3>
           <p id="hours"></p>
-        </div>
-        <div class="info-card">
-          <h3>Call or message</h3>
-          <p><a id="phone" class="phone"></a></p>
           <a id="contactWa" class="btn solid" target="_blank" rel="noopener">Enquire on WhatsApp</a>
         </div>
       </div>

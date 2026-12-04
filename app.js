@@ -44,15 +44,16 @@ $("#year").textContent = new Date().getFullYear();
 if (typeof CREDITS === "string") $("#credits").textContent = CREDITS;
 if (!SP) $("#sort").hidden = true;
 
-// ---------- header appears after the first scroll ----------
+// ---------- header turns solid after the first scroll ----------
 const nav = $("#nav");
-const onScroll = () => nav.classList.toggle("show", window.scrollY > 80);
+const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// ---------- cards ----------
-function cardHTML(p) {
-  return `<article class="card ${p.inStock ? "" : "oos"}" data-id="${p.id}">
+// ---------- product items (open the detail view, enquire on WhatsApp) ----------
+const shortDesc = (p) => p.desc || `${p.brand} ${catName(p.category).toLowerCase()}.`;
+function cardHTML(p, cls = "") {
+  return `<article class="card ${cls} ${p.inStock ? "" : "oos"}" data-id="${p.id}">
     <a class="card-link" href="#product=${encodeURIComponent(p.id)}" aria-label="View ${esc(p.name)}">
       <div class="thumb">${art(p.category)}${photo(p)}
         ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ""}
@@ -61,26 +62,27 @@ function cardHTML(p) {
       <div class="info">
         <span class="brand">${esc(p.brand)}</span>
         <h3>${esc(p.name)}</h3>
-        <span class="meta">${p.sizes.length ? "Sizes " + p.sizes.join(" · ") : catName(p.category)}</span>
+        <p class="desc">${esc(shortDesc(p))}</p>
         ${SP ? `<span class="price">${money(p.price)}</span>` : ""}
       </div>
     </a>
-    <div class="card-foot"><a class="btn solid" data-enquire target="_blank" rel="noopener" href="${waLink(enquiryText(p))}">${p.inStock ? "Enquire on WhatsApp" : "Ask for restock"}</a></div>
+    <a class="enq" data-enquire target="_blank" rel="noopener" href="${waLink(enquiryText(p))}">${p.inStock ? "Enquire on WhatsApp" : "Ask for restock"}</a>
   </article>`;
 }
 
-// ---------- categories & brands ----------
+// ---------- collections index & brands ----------
 $("#catGrid").innerHTML = CATEGORIES.map((c, i) => {
   const n = PRODUCTS.filter((p) => p.category === c.id).length;
-  return `<button class="cat" data-cat="${c.id}"><span class="no">0${i + 1}</span><b>${esc(c.name)}</b><small>${n} ${n === 1 ? "piece" : "pieces"}</small></button>`;
+  return `<li><button class="cat" data-cat="${c.id}"><span class="no">0${i + 1}</span><b>${esc(c.name)}</b><small>${n} ${n === 1 ? "piece" : "pieces"}</small></button></li>`;
 }).join("");
+function goCat(id) { state.cat = id; state.brand = "all"; state.q = ""; $("#search").value = ""; render(); }
 $("#catGrid").addEventListener("click", (e) => {
   const c = e.target.closest(".cat"); if (!c) return;
-  state.cat = c.dataset.cat; state.brand = "all"; render();
-  $("#shop").scrollIntoView();
+  goCat(c.dataset.cat); $("#shop").scrollIntoView();
 });
+document.querySelectorAll(".step").forEach((a) => a.addEventListener("click", () => goCat(a.dataset.cat)));
 
-$("#brandGrid").innerHTML = ALL_BRANDS.map((b) => `<button class="brand-tile" data-brand="${esc(b)}"><b>${esc(b)}</b></button>`).join("");
+$("#brandGrid").innerHTML = ALL_BRANDS.map((b) => `<button class="brand-tile" data-brand="${esc(b)}">${esc(b)}</button>`).join("");
 $("#brandGrid").addEventListener("click", (e) => {
   const t = e.target.closest(".brand-tile"); if (!t) return;
   state.brand = state.brand === t.dataset.brand ? "all" : t.dataset.brand; state.cat = "all"; render();
@@ -96,8 +98,9 @@ $("#chips").addEventListener("click", (e) => {
 });
 
 // ---------- render ----------
-const FEATURED = PRODUCTS.filter((p) => p.featured || p.tag === "Best Seller" || p.tag === "New").slice(0, 4);
-$("#featuredGrid").innerHTML = FEATURED.map(cardHTML).join("");
+const hot = (p) => p.featured || p.tag === "Best Seller" || p.tag === "New";
+const FEATURED = PRODUCTS.filter((p) => p.image).sort((a, b) => hot(b) - hot(a)).slice(0, 3);
+$("#featuredGrid").innerHTML = FEATURED.map((p, i) => cardHTML(p, "f" + (i + 1))).join("");
 if (!FEATURED.length) $("#featured").hidden = true;
 
 function render() {
@@ -115,7 +118,7 @@ function render() {
 
   $("#count").textContent = `${list.length} ${list.length === 1 ? "product" : "products"}`;
   $("#empty").hidden = list.length > 0;
-  $("#grid").innerHTML = list.map(cardHTML).join("");
+  $("#grid").innerHTML = list.map((p) => cardHTML(p)).join("");
 }
 
 // ---------- product detail (hash route: #product=H001) ----------
