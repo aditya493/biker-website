@@ -1,6 +1,6 @@
 // ====== EDIT THIS FILE TO MANAGE YOUR CATALOGUE ======
 // image: path to a photo, e.g. "images/H001.jpg" (leave "" for the line-art placeholder).
-// Photos in assets/img/ are licensed stand-ins (credits in the footer) — replace them with your own shop photos.
+// Photos in images/ are AI-generated demo images — replace them with your own shop photos (same file names).
 // inStock: false shows "Out of stock"
 const STORE = {
   name: "Bikers Zone",
@@ -40,14 +40,14 @@ const PRODUCTS = [
   { id: "G002", category: "gloves", name: "Summer Mesh Gloves", brand: "Rynox", price: 1199, sizes: ["S", "M", "L"], tag: "New", image: "images/G002.jpg", desc: "Light mesh gloves that keep your hands cool on hot days.", inStock: true },
   { id: "S001", category: "shoes", name: "Touring Riding Boots", brand: "Dainese", price: 7499, sizes: ["8", "9", "10", "11"], tag: "", image: "images/S001.jpg", desc: "Touring boots with ankle protection and an oil-resistant sole.", inStock: true },
   { id: "S002", category: "shoes", name: "Street Riding Shoes", brand: "Alpinestars", price: 3299, sizes: ["7", "8", "9", "10"], tag: "Best Seller", image: "images/S002.jpg", desc: "Street-style riding shoes you can wear all day off the bike.", inStock: true },
-  { id: "P001", category: "pants", name: "Armoured Riding Pants", brand: "Rynox", price: 4599, sizes: ["30", "32", "34", "36"], tag: "", image: "", desc: "Riding pants with knee and hip armour and a comfortable fit.", inStock: true },
-  { id: "P002", category: "pants", name: "Riding Denim Jeans", brand: "Royal Enfield", price: 3299, sizes: ["30", "32", "34"], tag: "New", image: "", desc: "Everyday denim with protective lining for daily rides.", inStock: true },
+  { id: "P001", category: "pants", name: "Armoured Riding Pants", brand: "Rynox", price: 4599, sizes: ["30", "32", "34", "36"], tag: "", image: "images/P001.jpg", desc: "Riding pants with knee and hip armour and a comfortable fit.", inStock: true },
+  { id: "P002", category: "pants", name: "Riding Denim Jeans", brand: "Royal Enfield", price: 3299, sizes: ["30", "32", "34"], tag: "New", image: "images/P002.jpg", desc: "Everyday denim with protective lining for daily rides.", inStock: true },
   { id: "A001", category: "accessories", name: "Phone Mount with Charger", brand: "Royal Enfield", price: 899, sizes: [], tag: "Best Seller", image: "images/A001.jpg", desc: "Secure phone mount with fast USB charging for the handlebar.", inStock: true },
-  { id: "A002", category: "accessories", name: "Tank Bag 15L", brand: "Rynox", price: 2499, sizes: [], tag: "", image: "assets/img/photo-f646007-960.jpg", desc: "15 litre tank bag with a magnetic base and a clear map pocket.", inStock: true },
-  { id: "A003", category: "accessories", name: "Bluetooth Helmet Intercom", brand: "Cardo", price: 6999, sizes: [], tag: "", image: "", desc: "Bluetooth intercom for calls, music and rider-to-rider talk.", inStock: true },
-  { id: "A004", category: "accessories", name: "Chain Lube & Cleaner Kit", brand: "Motul", price: 799, sizes: [], tag: "", image: "", desc: "Chain lube and cleaner to keep your drivetrain smooth.", inStock: true },
+  { id: "A002", category: "accessories", name: "Tank Bag 15L", brand: "Rynox", price: 2499, sizes: [], tag: "", image: "images/A002.jpg", desc: "15 litre tank bag with a magnetic base and a clear map pocket.", inStock: true },
+  { id: "A003", category: "accessories", name: "Bluetooth Helmet Intercom", brand: "Cardo", price: 6999, sizes: [], tag: "", image: "images/A003.jpg", desc: "Bluetooth intercom for calls, music and rider-to-rider talk.", inStock: true },
+  { id: "A004", category: "accessories", name: "Chain Lube & Cleaner Kit", brand: "Motul", price: 799, sizes: [], tag: "", image: "images/A004.jpg", desc: "Chain lube and cleaner to keep your drivetrain smooth.", inStock: true },
 ];
 
-const CREDITS = "Photographs: hero via Unsplash; tank bag via Wikimedia Commons (Unknown author, CC BY-SA 3.0). Other product images are AI-generated for demonstration and will be replaced with real store photos.";
+const CREDITS = "Hero photograph via Unsplash. Product images are AI-generated for demonstration and will be replaced with real store photos.";
 
 if (typeof module !== "undefined") module.exports = { STORE, CATEGORIES, PRODUCTS, BRANDS, CREDITS };

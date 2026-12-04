@@ -6,8 +6,7 @@ Catalogue website for Bikers Zone, Kalaburagi. Customers browse gear and order o
 ```
 index.html, styles.css, app.js   the website (static, no build step)
 products.js                      store details, brands and products — edit this
-images/                          hero.jpg + your own product photos (H001.jpg, J001.jpg ...)
-assets/img/                      licensed stand-in photos (credits in the footer; replace with shop photos)
+images/                          hero.jpg + product photos (AI demo images — replace with your own)
 tools/                           make-whatsapp-kit.js -> whatsapp-kit.md (WhatsApp Business setup text)
 bot/                             optional WhatsApp Cloud API bot (not used by the website)
 .nojekyll                        tells GitHub Pages to serve files as-is

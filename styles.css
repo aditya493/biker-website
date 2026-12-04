@@ -243,6 +243,7 @@ body.locked{overflow:hidden}
   .grid .card:nth-child(even){margin-top:36px}
   .info h3{font-size:22px}
   .desc{font-size:13px}
+  .enq{font-size:16px;letter-spacing:.04em}
   .visit-grid{gap:34px}
   footer{padding-bottom:96px}
   .float-wa{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:center}
