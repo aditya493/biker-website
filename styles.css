@@ -29,10 +29,10 @@ h1,h2{font-weight:600;text-transform:uppercase;line-height:1}
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:90px 5vw;position:relative;overflow:hidden;isolation:isolate;background:#111}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(images/hero.jpg) 70% center/cover no-repeat;filter:grayscale(.4) contrast(1.1) brightness(.8)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,17,17,.92) 0,rgba(17,17,17,.6) 45%,rgba(17,17,17,.15) 85%),linear-gradient(0deg,var(--bg) 0,transparent 18%)}
-.hero-inner{max-width:760px}
+.hero-inner{max-width:820px}
 .shop-name{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1;margin-bottom:10px}
 .shop-name span{color:var(--red)}
-.hero h1{font-size:clamp(64px,10.5vw,150px);font-weight:700;line-height:.9;margin:6px 0 22px}
+.hero h1{font-size:clamp(56px,7vw,96px);font-weight:700;line-height:.9;margin:6px 0 22px}
 .sub{color:#d6d6d6;font-size:17px;max-width:520px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 0}
 
@@ -167,7 +167,7 @@ footer{text-align:center;color:var(--muted);padding:26px 5vw;font-size:12px;bord
   .hero::before{background-position:64% center}
   .hero::after{background:linear-gradient(180deg,rgba(17,17,17,.35) 0,rgba(17,17,17,.4) 35%,var(--bg) 96%)}
   .shop-name{font-size:clamp(34px,11vw,52px)}
-  .hero h1{font-size:clamp(54px,17vw,100px)}
+  .hero h1{font-size:clamp(46px,14.5vw,84px)}
   .sub{font-size:15px}
   .cta .btn{flex:1 1 150px;min-height:48px;display:flex;align-items:center;justify-content:center}
   .section,.contact{padding:64px 20px}
