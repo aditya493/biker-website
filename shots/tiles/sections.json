@@ -1,0 +1,352 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 76,
+   "scrollHeight": 9290,
+   "screens": 10.32,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "top",
+     "cls": "hero",
+     "top": 0,
+     "h": 497,
+     "hScreens": 0.55,
+     "offGrid": 497,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "collections",
+     "cls": "steps",
+     "top": 497,
+     "h": 873,
+     "hScreens": 0.97,
+     "offGrid": 873,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 497
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "featured",
+     "cls": "section featured",
+     "top": 1370,
+     "h": 1173,
+     "hScreens": 1.3,
+     "offGrid": 273,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 1370
+      },
+      {
+       "file": "desktop-sec-03-b.jpg",
+       "scrollY": 1643
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "explore",
+     "cls": "section index",
+     "top": 2544,
+     "h": 1462,
+     "hScreens": 1.62,
+     "offGrid": 562,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 2544
+      },
+      {
+       "file": "desktop-sec-04-b.jpg",
+       "scrollY": 3106
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "shop",
+     "cls": "section",
+     "top": 4006,
+     "h": 3328,
+     "hScreens": 3.7,
+     "offGrid": 628,
+     "tiles": [
+      {
+       "file": "desktop-sec-05-a.jpg",
+       "scrollY": 4006
+      },
+      {
+       "file": "desktop-sec-05-b.jpg",
+       "scrollY": 4906
+      },
+      {
+       "file": "desktop-sec-05-c.jpg",
+       "scrollY": 5806
+      },
+      {
+       "file": "desktop-sec-05-d.jpg",
+       "scrollY": 6434
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "about",
+     "cls": "section about",
+     "top": 7333,
+     "h": 1182,
+     "hScreens": 1.31,
+     "offGrid": 282,
+     "tiles": [
+      {
+       "file": "desktop-sec-06-a.jpg",
+       "scrollY": 7333
+      },
+      {
+       "file": "desktop-sec-06-b.jpg",
+       "scrollY": 7615
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "section",
+     "id": "visit",
+     "cls": "section visit",
+     "top": 8515,
+     "h": 666,
+     "hScreens": 0.74,
+     "offGrid": 666,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 8390,
+       "cutTop": 125,
+       "height": 666
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "tag": "footer",
+     "id": "",
+     "cls": "",
+     "top": 9181,
+     "h": 109,
+     "hScreens": 0.12,
+     "offGrid": 109,
+     "tiles": [
+      {
+       "file": "desktop-sec-08-a.jpg",
+       "scrollY": 8390,
+       "cutTop": 791,
+       "height": 109
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844,
+   "navH": 62,
+   "scrollHeight": 11399,
+   "screens": 13.51,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "top",
+     "cls": "hero",
+     "top": 0,
+     "h": 529,
+     "hScreens": 0.63,
+     "offGrid": 529,
+     "tiles": [
+      {
+       "file": "mobile-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "collections",
+     "cls": "steps",
+     "top": 529,
+     "h": 2073,
+     "hScreens": 2.46,
+     "offGrid": 385,
+     "tiles": [
+      {
+       "file": "mobile-sec-02-a.jpg",
+       "scrollY": 529
+      },
+      {
+       "file": "mobile-sec-02-b.jpg",
+       "scrollY": 1373
+      },
+      {
+       "file": "mobile-sec-02-c.jpg",
+       "scrollY": 1758
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "featured",
+     "cls": "section featured",
+     "top": 2602,
+     "h": 1840,
+     "hScreens": 2.18,
+     "offGrid": 152,
+     "tiles": [
+      {
+       "file": "mobile-sec-03-a.jpg",
+       "scrollY": 2602
+      },
+      {
+       "file": "mobile-sec-03-b.jpg",
+       "scrollY": 3446
+      },
+      {
+       "file": "mobile-sec-03-c.jpg",
+       "scrollY": 3598
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "explore",
+     "cls": "section index",
+     "top": 4442,
+     "h": 890,
+     "hScreens": 1.05,
+     "offGrid": 46,
+     "tiles": [
+      {
+       "file": "mobile-sec-04-a.jpg",
+       "scrollY": 4442
+      },
+      {
+       "file": "mobile-sec-04-b.jpg",
+       "scrollY": 4488
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "shop",
+     "cls": "section",
+     "top": 5332,
+     "h": 4414,
+     "hScreens": 5.23,
+     "offGrid": 194,
+     "tiles": [
+      {
+       "file": "mobile-sec-05-a.jpg",
+       "scrollY": 5332
+      },
+      {
+       "file": "mobile-sec-05-b.jpg",
+       "scrollY": 6176
+      },
+      {
+       "file": "mobile-sec-05-c.jpg",
+       "scrollY": 7020
+      },
+      {
+       "file": "mobile-sec-05-d.jpg",
+       "scrollY": 7864
+      },
+      {
+       "file": "mobile-sec-05-e.jpg",
+       "scrollY": 8708
+      },
+      {
+       "file": "mobile-sec-05-f.jpg",
+       "scrollY": 8902
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "about",
+     "cls": "section about",
+     "top": 9745,
+     "h": 731,
+     "hScreens": 0.87,
+     "offGrid": 731,
+     "tiles": [
+      {
+       "file": "mobile-sec-06-a.jpg",
+       "scrollY": 9745
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "section",
+     "id": "visit",
+     "cls": "section visit",
+     "top": 10477,
+     "h": 686,
+     "hScreens": 0.81,
+     "offGrid": 686,
+     "tiles": [
+      {
+       "file": "mobile-sec-07-a.jpg",
+       "scrollY": 10477
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "tag": "footer",
+     "id": "",
+     "cls": "",
+     "top": 11162,
+     "h": 236,
+     "hScreens": 0.28,
+     "offGrid": 236,
+     "tiles": [
+      {
+       "file": "mobile-sec-08-a.jpg",
+       "scrollY": 10555,
+       "cutTop": 607,
+       "height": 236
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-04T16:53:43.983Z"
+}
